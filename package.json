@@ -1,0 +1,26 @@
+{
+  "name": "e-commerce-website",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/s25patreshrawani-design/ShopEasy-shopping-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/s25patreshrawani-design/ShopEasy-shopping-website/issues"
+  },
+  "homepage": "https://github.com/s25patreshrawani-design/ShopEasy-shopping-website#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1"
+  }
+}

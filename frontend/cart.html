@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart - ShopEasy</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #212529;
+            padding: 15px 30px;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: orange;
+        }
+
+        .cart-title {
+            text-align: center;
+            margin: 35px 0;
+            font-weight: bold;
+        }
+
+        .cart-box, .summary-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+            gap: 15px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .price {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+
+        .checkout-btn {
+            background-color: #e6a800;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .continue-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 35px;
+            color: #666;
+        }
+
+        @media(max-width: 600px) {
+            .navbar .container-fluid {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="project.html">ShopEasy</a>
+
+        <ul class="nav-links">
+            <li><a href="project.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+<div class="container">
+
+    <h2 class="cart-title">
+        <i class="bi bi-cart3"></i> My Shopping Cart
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-8">
+            <div class="cart-box">
+                <h5>Cart Items</h5>
+                <div id="cartItems"></div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="summary-box">
+
+                <h5>Order Summary</h5>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">₹0</strong>
+                </div>
+
+                <hr>
+
+                <div class="summary-row">
+                    <strong>Total</strong>
+                    <strong id="total">₹0</strong>
+                </div>
+
+                <button class="checkout-btn" onclick="checkout()">
+                    Proceed to Checkout
+                </button>
+
+                <a href="shop.html" class="btn btn-outline-secondary continue-btn">
+                    Continue Shopping
+                </a>
+
+                <button class="btn btn-outline-danger w-100 mt-3" onclick="clearCart()">
+                    Clear Cart
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+function displayCart() {
+
+    let cartContainer = document.getElementById("cartItems");
+
+    cartContainer.innerHTML = "";
+
+    let subtotal = 0;
+
+    if (cartItems.length === 0) {
+
+        cartContainer.innerHTML = `
+            <div class="empty-cart">
+                <i class="bi bi-cart-x fs-1"></i>
+                <p>Your cart is empty!</p>
+                <a href="shop.html" class="btn btn-warning">Shop Now</a>
+            </div>
+        `;
+
+    } else {
+
+        cartItems.forEach((item, index) => {
+
+            let price = Number(item.price) || 0;
+            let quantity = Number(item.quantity) || 1;
+
+            subtotal += price * quantity;
+
+            let itemDiv = document.createElement("div");
+            itemDiv.className = "cart-item";
+
+            itemDiv.innerHTML = `
+                <div>
+                    <div class="product-name">${item.name || "Product"}</div>
+                    <div class="price">₹${price}</div>
+                    <div>Quantity: ${quantity}</div>
+                </div>
+            `;
+
+            let removeButton = document.createElement("button");
+
+            removeButton.className = "btn btn-outline-danger btn-sm";
+            removeButton.textContent = "Remove";
+
+            removeButton.onclick = function() {
+                removeItem(index);
+            };
+
+            itemDiv.appendChild(removeButton);
+            cartContainer.appendChild(itemDiv);
+
+        });
+
+    }
+
+    document.getElementById("subtotal").textContent = "₹" + subtotal.toFixed(2);
+    document.getElementById("total").textContent = "₹" + subtotal.toFixed(2);
+
+}
+
+function saveCart() {
+
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+
+    displayCart();
+
+}
+
+function removeItem(index) {
+
+    cartItems.splice(index, 1);
+
+    saveCart();
+
+}
+
+function clearCart() {
+
+    if (confirm("Are you sure you want to clear your cart?")) {
+
+        cartItems = [];
+
+        saveCart();
+
+    }
+
+}
+
+function checkout() {
+
+    if (cartItems.length === 0) {
+        alert("Your cart is empty!");
+    } else {
+        alert("Your order is ready for checkout!");
+    }
+
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>

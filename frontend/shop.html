@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop - ShopEasy</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="project.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        .product-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            height: 220px;
+            object-fit: contain;
+            padding: 15px;
+        }
+
+        .product-card button {
+            width: 100%;
+        }
+    </style>
+
+    <!-- Shop JavaScript -->
+    <script src="project.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark p-3">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="project.html">
+            ShopEasy
+        </a>
+
+        <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="project.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="shop.html">Shop</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="categories.html">Categories</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="cart.html">Cart</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="login.html">Login</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+</header>
+
+
+<!-- Products Section -->
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Our Products</h2>
+
+    <div class="row g-4">
+
+        <!-- Product 1 -->
+
+        <div class="col-md-4">
+
+            <div class="card product-card h-100">
+
+                <img src="headphones.jpg"
+                class="card-img-top" alt="Headphones">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">Headphones</h5>
+
+                    <p class="price text-muted">₹999</p>
+
+                    <p class="text-warning mb-2">
+                        ★★★★★ <span class="text-muted">(4.5)</span>
+                    </p>
+
+                    <button type="button"
+                    class="btn btn-warning add-to-cart">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 2 -->
+
+        <div class="col-md-4">
+
+            <div class="card product-card h-100">
+
+                <img src="shoes.jpg"
+                class="card-img-top" alt="Shoes">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">Shoes</h5>
+
+                    <p class="price text-muted">₹1499</p>
+
+                    <p class="text-warning mb-2">
+                        ★★★★★ <span class="text-muted">(4.6)</span>
+                    </p>
+
+                    <button type="button"
+                    class="btn btn-warning add-to-cart">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 3 -->
+
+        <div class="col-md-4">
+
+            <div class="card product-card h-100">
+
+                <img src="smartwatch.jpg"
+                class="card-img-top" alt="Watch">
+
+                <div class="card-body text-center">
+
+                    <h5 class="card-title">Watch</h5>
+
+                    <p class="price text-muted">₹1999</p>
+
+                    <p class="text-warning mb-2">
+                        ★★★★★ <span class="text-muted">(4.5)</span>
+                    </p>
+
+                    <button type="button"
+                    class="btn btn-warning add-to-cart">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap JavaScript -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
